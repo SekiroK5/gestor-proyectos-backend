@@ -21,7 +21,7 @@ CREATE TABLE usuario (
     imagen_usuario VARCHAR(255),
     CONSTRAINT uk_usuario_correo UNIQUE (correo_electronico),
     CONSTRAINT chk_usuario_contrasena_bcrypt CHECK (contrasena ~ '^\$2[aby]\$[0-9]{2}\$.{53}$'),
-    CONSTRAINT chk_usuario_rol CHECK (rol IN ('Estudiante', 'Docente'))
+    CONSTRAINT chk_usuario_rol CHECK (rol IN ('Estudiante', 'Docente', 'Otro'))
 );
 
 CREATE TABLE proyectos (

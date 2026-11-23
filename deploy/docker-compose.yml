@@ -1,0 +1,61 @@
+# Despliegue de la aplicacion Gestor de Proyectos con las imagenes Docker de los dos microservicios.
+#   gestor-app-db        PostgreSQL 16 con database/schema.sql y database/datos.sql
+#   gestor-app-backend   imagen gestor-backend:1.0  (API REST, Java 21)      -> http://localhost:8081
+#   gestor-app-frontend  imagen gestor-frontend:1.0 (interfaz web, Java 21)  -> http://localhost:8082
+#
+# Uso (desde esta carpeta, con el repositorio del frontend clonado junto a este):
+#   cp .env.example .env        # opcional: cambiar la contrasena de la base
+#   docker compose up -d --build
+name: gestor-app
+
+services:
+  db:
+    image: postgres:16
+    container_name: gestor-app-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dbgestor
+      POSTGRES_USER: ${DB_USER:-gestor}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-gestor_demo}
+    volumes:
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../database/datos.sql:/docker-entrypoint-initdb.d/02-datos.sql:ro
+      - gestor_app_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d dbgestor"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ..
+    image: gestor-backend:1.0
+    container_name: gestor-app-backend
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/dbgestor
+      DB_USER: ${DB_USER:-gestor}
+      DB_PASSWORD: ${DB_PASSWORD:-gestor_demo}
+    ports:
+      - "8081:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ${FRONTEND_DIR:-../../gestor-proyectos-frontend}
+    image: gestor-frontend:1.0
+    container_name: gestor-app-frontend
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8081
+    ports:
+      - "8082:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  gestor_app_db:

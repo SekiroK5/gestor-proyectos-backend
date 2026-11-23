@@ -1,0 +1,14 @@
+.git
+.gitignore
+.mvn
+mvnw
+mvnw.cmd
+target
+ci
+database
+deploy
+docs
+postman
+*.md
+.trivyignore
+Jenkinsfile
