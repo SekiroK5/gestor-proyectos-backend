@@ -13,11 +13,7 @@
 La contraseña de la base y la de Grafana las genera Terraform (`random_password`); no están en el código.
 Cada push a `main` redespliega solo los servicios cuyos archivos cambiaron (`watch_patterns`): **despliegue continuo**.
 
-```
-GitHub (main) ──push──► Railway build (Dockerfile) ──► gestor-frontend ──► gestor-backend ──► gestor-db
-                                                       │ :9091           │ :9091
-                                                       └──── gestor-prometheus ◄────┘ ──► gestor-grafana (tablero + alertas)
-```
+![Recursos que crea Terraform](../docs/arquitectura/recursos-terraform.png)
 
 ## Requisitos
 
