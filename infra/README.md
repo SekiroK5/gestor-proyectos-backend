@@ -1,0 +1,56 @@
+# Infraestructura como Código (Terraform + Railway)
+
+`infra/terraform` crea en Railway el proyecto completo del Gestor de Proyectos:
+
+| Servicio | Origen (Dockerfile en GitHub) | Acceso | Notas |
+|---|---|---|---|
+| `gestor-db` | `gestor-proyectos-backend/database` | privado `gestor-db.railway.internal:5432` | PostgreSQL 16 con `schema.sql` y `datos.sql`, volumen `gestor-db-datos` |
+| `gestor-backend` | `gestor-proyectos-backend` | público (8081) + métricas privadas (9091) | `DB_URL`, `DB_USER`, `DB_PASSWORD` |
+| `gestor-frontend` | `gestor-proyectos-frontend` | público (8080) + métricas privadas (9091) | `API_URL=http://gestor-backend.railway.internal:8081` |
+| `gestor-prometheus` | `gestor-proyectos-backend/monitoring/prometheus` | privado (9090) | recolecta `/actuator/prometheus` cada 15 s, 5 reglas de alerta |
+| `gestor-grafana` | `gestor-proyectos-backend/monitoring/grafana` | público (3000) | fuente de datos, tablero y 3 alertas aprovisionados |
+
+La contraseña de la base y la de Grafana las genera Terraform (`random_password`); no están en el código.
+Cada push a `main` redespliega solo los servicios cuyos archivos cambiaron (`watch_patterns`): **despliegue continuo**.
+
+```
+GitHub (main) ──push──► Railway build (Dockerfile) ──► gestor-frontend ──► gestor-backend ──► gestor-db
+                                                       │ :9091           │ :9091
+                                                       └──── gestor-prometheus ◄────┘ ──► gestor-grafana (tablero + alertas)
+```
+
+## Requisitos
+
+- Terraform ≥ 1.6
+- Token de **cuenta** de Railway: *Account Settings → Tokens → Create* (sin elegir workspace).
+- La app de GitHub de Railway con acceso a los dos repositorios.
+
+## Uso
+
+```bash
+cd infra/terraform
+cp secret.auto.tfvars.example secret.auto.tfvars   # pegar el token (archivo ignorado por git)
+terraform init
+terraform plan
+terraform apply
+terraform output                                    # URLs del frontend, API y Grafana
+terraform output -raw grafana_admin_password        # contraseña de Grafana (usuario admin)
+```
+
+Para borrar todo el proyecto: `terraform destroy`.
+
+## Seguridad
+
+- `secret.auto.tfvars` y `terraform.tfstate` están en `.gitignore`: el estado contiene las contraseñas generadas.
+- Las métricas (`/actuator/prometheus`) usan el puerto de administración 9091, que no tiene dominio público;
+  solo Prometheus las lee por la red privada.
+- Prometheus no tiene dominio público; se consulta a través de Grafana, que exige usuario y contraseña.
+
+## Probar lo mismo en local
+
+`deploy/docker-compose.yml` levanta los mismos cinco componentes con los mismos nombres internos:
+
+```bash
+cd deploy && docker compose up -d --build
+# app http://localhost:8082 · API http://localhost:8081 · Prometheus http://localhost:9090 · Grafana http://localhost:3000
+```

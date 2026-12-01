@@ -1,0 +1,92 @@
+# Alertas administradas por Grafana (complementan las reglas de Prometheus en monitoring/prometheus/alertas.yml).
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: gestor-proyectos
+    folder: Gestor de Proyectos
+    interval: 1m
+    rules:
+      - uid: gestor-servicio-caido
+        title: Servicio caido
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: up{job=~"gestor-.*"}
+              instant: true
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: lt, params: [1] }
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: El servicio {{ $labels.job }} no responde a Prometheus
+
+      - uid: gestor-errores-5xx
+        title: Tasa de errores 5xx mayor a 5 %
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: >-
+                sum by (job) (rate(http_server_requests_seconds_count{job=~"gestor-.*", status=~"5.."}[5m]))
+                / sum by (job) (rate(http_server_requests_seconds_count{job=~"gestor-.*"}[5m]))
+              instant: true
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [0.05] }
+        noDataState: OK
+        execErrState: Alerting
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Mas del 5 % de respuestas 5xx en {{ $labels.job }}
+
+      - uid: gestor-latencia-p95
+        title: Latencia p95 mayor a 1 s
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: >-
+                histogram_quantile(0.95, sum by (job, le)
+                (rate(http_server_requests_seconds_bucket{job=~"gestor-.*", uri!~"/actuator.*"}[5m])))
+              instant: true
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: { type: gt, params: [1] }
+        noDataState: OK
+        execErrState: Alerting
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: La latencia p95 de {{ $labels.job }} supera 1 segundo

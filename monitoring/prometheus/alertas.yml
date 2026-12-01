@@ -1,0 +1,54 @@
+# Reglas de alerta del Gestor de Proyectos (disponibilidad, errores, latencia, CPU y memoria).
+groups:
+  - name: gestor-proyectos
+    rules:
+      - alert: ServicioCaido
+        expr: up{job=~"gestor-.*"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} no responde"
+          description: "Prometheus no puede leer las metricas de {{ $labels.job }} desde hace 1 minuto."
+
+      - alert: TasaDeErroresAlta
+        expr: |
+          sum by (job) (rate(http_server_requests_seconds_count{job=~"gestor-.*", status=~"5.."}[5m]))
+            / sum by (job) (rate(http_server_requests_seconds_count{job=~"gestor-.*"}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mas del 5 % de respuestas 5xx en {{ $labels.job }}"
+          description: "Tasa de errores 5xx: {{ $value | humanizePercentage }} en los ultimos 5 minutos."
+
+      - alert: LatenciaP95Alta
+        expr: |
+          histogram_quantile(0.95,
+            sum by (job, le) (rate(http_server_requests_seconds_bucket{job=~"gestor-.*", uri!~"/actuator.*"}[5m]))) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia p95 mayor a 1 s en {{ $labels.job }}"
+          description: "p95 actual: {{ $value | humanizeDuration }}."
+
+      - alert: CPUAlta
+        expr: process_cpu_usage{job=~"gestor-.*"} > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU del proceso por encima de 85 % en {{ $labels.job }}"
+          description: "Uso de CPU: {{ $value | humanizePercentage }}."
+
+      - alert: MemoriaHeapAlta
+        expr: |
+          sum by (job) (jvm_memory_used_bytes{job=~"gestor-.*", area="heap"})
+            / sum by (job) (jvm_memory_max_bytes{job=~"gestor-.*", area="heap"} > 0) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memoria heap por encima de 85 % en {{ $labels.job }}"
+          description: "Uso del heap: {{ $value | humanizePercentage }}."

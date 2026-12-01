@@ -1,0 +1,8 @@
+# Estado y credenciales: nunca se suben al repositorio.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+secret.auto.tfvars
+*.auto.tfvars
+!secret.auto.tfvars.example
