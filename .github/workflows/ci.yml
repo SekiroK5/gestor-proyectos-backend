@@ -1,0 +1,87 @@
+# CI en la nube del backend (complementa el pipeline de Jenkins): compilacion con Java 21,
+# pruebas con cobertura JaCoCo, analisis SAST con Semgrep (sin carpetas target) y validacion del Terraform.
+name: CI backend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Compilar y probar (Java 21 + JaCoCo)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: dbgestor
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Pruebas y cobertura
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/dbgestor
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+        run: mvn -B -ntp verify
+      - name: Resumen de cobertura
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import csv
+          f = list(csv.DictReader(open('target/site/jacoco/jacoco.csv')))
+          s = lambda k: sum(int(x[k]) for x in f)
+          m, l = s('METHOD_COVERED'), s('LINE_COVERED')
+          print(f"### Cobertura JaCoCo\n\n| Metodos | Lineas |\n|---|---|\n| {m}/{m + s('METHOD_MISSED')} | {l}/{l + s('LINE_MISSED')} |")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes-pruebas-backend
+          path: |
+            target/site/jacoco/
+            target/surefire-reports/
+
+  semgrep:
+    name: SAST con Semgrep (sin target)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.140.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep p/default
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: semgrep scan --config p/default --exclude=target --metrics=off --error --json -o semgrep.json .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semgrep-backend
+          path: semgrep.json
+
+  terraform:
+    name: Validar IaC (Terraform)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

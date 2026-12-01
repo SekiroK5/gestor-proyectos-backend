@@ -21,6 +21,9 @@ services:
       - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ../database/datos.sql:/docker-entrypoint-initdb.d/02-datos.sql:ro
       - gestor_app_db:/var/lib/postgresql/data
+    # Limites de recursos para que las pruebas de carga sean controladas.
+    cpus: "0.5"
+    mem_limit: 256m
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d dbgestor"]
       interval: 5s
@@ -37,6 +40,8 @@ services:
       DB_URL: jdbc:postgresql://db:5432/dbgestor
       DB_USER: ${DB_USER:-gestor}
       DB_PASSWORD: ${DB_PASSWORD:-gestor_demo}
+    cpus: "1.0"
+    mem_limit: 768m
     ports:
       - "8081:8081"
     networks:
@@ -55,6 +60,8 @@ services:
     restart: unless-stopped
     environment:
       API_URL: http://backend:8081
+    cpus: "1.0"
+    mem_limit: 768m
     ports:
       - "8082:8080"
     networks:
@@ -87,6 +94,9 @@ services:
       PROMETHEUS_URL: http://gestor-prometheus.railway.internal:9090
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-cambia_esta_contrasena}
+      # Solo en local y desactivado por defecto: GRAFANA_ANONIMO=true permite ver el tablero sin iniciar sesion (capturas).
+      GF_AUTH_ANONYMOUS_ENABLED: ${GRAFANA_ANONIMO:-false}
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
     ports:
       - "3000:3000"
     depends_on:

@@ -1,0 +1,4 @@
+Prueba descartada (30/11/2026): Docker Desktop se quedo sin memoria (0.86 GB libres de 7.27 GB en Windows)
+y su API respondio 500 durante la ejecucion. El frontend acumulo tiempos de espera de 60 s.
+No refleja el rendimiento de la aplicacion; se conserva como evidencia de la incidencia.
+La API directa (que no paso por el contenedor afectado) mantuvo p95 = 270 ms.

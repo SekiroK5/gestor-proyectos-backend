@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1060" viewBox="0 0 1700 1060" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .zona{fill:#f8fafc;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:6 4;rx:14}
+      .caja{stroke-width:1.6;rx:10}
+      .t{font-size:17px;font-weight:700;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .z{font-size:15px;font-weight:700;fill:#475569;letter-spacing:.5px}
+      .l{font-size:12.5px;fill:#334155}
+      .lv{font-size:12.5px;fill:#b45309;font-weight:600}
+      .linea{stroke:#334155;stroke-width:1.8;fill:none;marker-end:url(#f)}
+      .retro{stroke:#b45309;stroke-width:1.8;fill:none;stroke-dasharray:7 5;marker-end:url(#fv)}
+    </style>
+  </defs>
+
+  <rect width="1700" height="1060" fill="#ffffff"/>
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#0f172a">Gestor de Proyectos — Circuito DevOps con IaC</text>
+  <text x="40" y="70" font-size="14" fill="#475569">Código → CI (calidad y seguridad) → IaC (Terraform) → despliegue continuo en Railway → monitoreo y alertas → retroalimentación</text>
+
+  <!-- 1. Desarrollo y control de versiones -->
+  <rect class="zona" x="30" y="100" width="300" height="520"/>
+  <text class="z" x="50" y="128">1. DESARROLLO Y VERSIONES</text>
+  <rect class="caja" x="55" y="150" width="250" height="78" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="t" x="70" y="180">Desarrollador</text>
+  <text class="s" x="70" y="202">Java 21 · Spring Boot 3.5</text>
+  <text class="s" x="70" y="219">git commit / push a main</text>
+  <rect class="caja" x="55" y="265" width="250" height="150" fill="#f1f5f9" stroke="#334155"/>
+  <text class="t" x="70" y="293">GitHub (SekiroK5)</text>
+  <text class="s" x="70" y="316">gestor-proyectos-backend</text>
+  <text class="s" x="82" y="334">src · database · infra/terraform</text>
+  <text class="s" x="82" y="352">monitoring · performance/k6</text>
+  <text class="s" x="70" y="375">gestor-proyectos-frontend</text>
+  <text class="s" x="82" y="393">src · Dockerfile</text>
+  <rect class="caja" x="55" y="450" width="250" height="140" fill="#fef3c7" stroke="#b45309"/>
+  <text class="t" x="70" y="478">IaC — Terraform</text>
+  <text class="s" x="70" y="500">infra/terraform (versionado)</text>
+  <text class="s" x="70" y="518">provider railway 0.6.3</text>
+  <text class="s" x="70" y="536">5 servicios, volumen, variables,</text>
+  <text class="s" x="70" y="554">contraseñas aleatorias, dominios</text>
+  <text class="s" x="70" y="575">terraform plan / apply / destroy</text>
+
+  <!-- 2. CI -->
+  <rect class="zona" x="370" y="100" width="380" height="520"/>
+  <text class="z" x="390" y="128">2. INTEGRACIÓN CONTINUA</text>
+  <rect class="caja" x="395" y="150" width="330" height="220" fill="#ecfdf5" stroke="#059669"/>
+  <text class="t" x="410" y="178">Jenkins (Docker, JDK 21, Maven 3.9.11)</text>
+  <text class="s" x="410" y="202">gestor-backend · gestor-frontend · gestor-base-datos</text>
+  <text class="s" x="410" y="226">• Compilar con Java 21</text>
+  <text class="s" x="410" y="246">• Pruebas JUnit/Jest + JaCoCo (100 % métodos)</text>
+  <text class="s" x="410" y="266">• SonarQube (Quality Gate)</text>
+  <text class="s" x="410" y="286">• Trivy (dependencias, sin target)</text>
+  <text class="s" x="410" y="306">• sqlfluff + verificación de la BD</text>
+  <text class="s" x="410" y="326">• Empaquetar .jar</text>
+  <text class="s" x="410" y="352">SonarQube :9000 · PostgreSQL de pruebas</text>
+  <rect class="caja" x="395" y="395" width="330" height="195" fill="#ecfdf5" stroke="#059669"/>
+  <text class="t" x="410" y="423">GitHub Actions (nube)</text>
+  <text class="s" x="410" y="447">en cada push y pull request</text>
+  <text class="s" x="410" y="471">• mvn verify + JaCoCo (Java 21)</text>
+  <text class="s" x="410" y="491">• Jest + cobertura (frontend)</text>
+  <text class="s" x="410" y="511">• Semgrep p/default --exclude=target</text>
+  <text class="s" x="410" y="531">• terraform fmt + validate</text>
+  <text class="s" x="410" y="555">artefactos: reportes JaCoCo, Semgrep</text>
+  <text class="s" x="410" y="575">historial público de ejecuciones</text>
+
+  <!-- 3. Railway -->
+  <rect class="zona" x="790" y="100" width="880" height="660"/>
+  <text class="z" x="810" y="128">3. NUBE — RAILWAY (proyecto gestor-proyectos-iac, creado con Terraform)</text>
+  <text class="s" x="810" y="150">Cada push a main reconstruye la imagen desde su Dockerfile (despliegue continuo, watch_patterns por servicio)</text>
+  <rect x="810" y="170" width="840" height="400" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2" rx="12"/>
+  <text x="826" y="194" font-size="13" font-weight="700" fill="#6d28d9">Red privada *.railway.internal</text>
+
+  <rect class="caja" x="835" y="215" width="240" height="120" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="t" x="850" y="243">gestor-frontend</text>
+  <text class="s" x="850" y="265">Spring Boot + Thymeleaf</text>
+  <text class="s" x="850" y="285">:8080 público (HTTPS)</text>
+  <text class="s" x="850" y="305">:9091 métricas (privado)</text>
+  <text class="s" x="850" y="325">API_URL → gestor-backend</text>
+
+  <rect class="caja" x="1145" y="215" width="240" height="120" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="t" x="1160" y="243">gestor-backend</text>
+  <text class="s" x="1160" y="265">API REST + JPA + BCrypt</text>
+  <text class="s" x="1160" y="285">:8081 público (HTTPS)</text>
+  <text class="s" x="1160" y="305">:9091 métricas (privado)</text>
+  <text class="s" x="1160" y="325">DB_URL → gestor-db</text>
+
+  <rect class="caja" x="1430" y="215" width="200" height="120" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="t" x="1445" y="243">gestor-db</text>
+  <text class="s" x="1445" y="265">PostgreSQL 16</text>
+  <text class="s" x="1445" y="285">schema.sql + datos.sql</text>
+  <text class="s" x="1445" y="305">volumen persistente</text>
+  <text class="s" x="1445" y="325">:5432 privado</text>
+
+  <rect class="caja" x="1000" y="410" width="240" height="130" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="t" x="1015" y="438">gestor-prometheus</text>
+  <text class="s" x="1015" y="460">recolecta cada 15 s</text>
+  <text class="s" x="1015" y="480">/actuator/prometheus :9091</text>
+  <text class="s" x="1015" y="500">5 reglas de alerta</text>
+  <text class="s" x="1015" y="520">:9090 privado</text>
+
+  <rect class="caja" x="1330" y="410" width="290" height="130" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="t" x="1345" y="438">gestor-grafana</text>
+  <text class="s" x="1345" y="460">tablero de 13 paneles</text>
+  <text class="s" x="1345" y="480">CPU · memoria · disponibilidad</text>
+  <text class="s" x="1345" y="500">latencia p95 · errores · alertas</text>
+  <text class="s" x="1345" y="520">:3000 público (usuario/contraseña)</text>
+
+  <!-- flechas dentro de Railway -->
+  <path class="linea" d="M1075,275 L1140,275"/>
+  <text class="l" x="1082" y="266">HTTP</text>
+  <path class="linea" d="M1385,275 L1425,275"/>
+  <text class="l" x="1388" y="266">JDBC</text>
+  <path class="linea" d="M1080,410 L1000,340"/>
+  <path class="linea" d="M1160,410 L1220,340"/>
+  <text class="l" x="985" y="385">scrape :9091</text>
+  <text class="l" x="1200" y="385">scrape :9091</text>
+  <path class="linea" d="M1330,475 L1245,475"/>
+  <text class="l" x="1250" y="466">PromQL</text>
+
+  <!-- registros de Railway -->
+  <rect class="caja" x="835" y="600" width="400" height="140" fill="#f1f5f9" stroke="#64748b"/>
+  <text class="t" x="850" y="628">Registros y métricas de plataforma</text>
+  <text class="s" x="850" y="652">Railway: logs de build y despliegue por servicio,</text>
+  <text class="s" x="850" y="672">CPU, memoria y red de cada contenedor,</text>
+  <text class="s" x="850" y="692">historial de despliegues (rollback)</text>
+  <text class="s" x="850" y="716">railway logs -s gestor-backend</text>
+
+  <rect class="caja" x="1270" y="600" width="380" height="140" fill="#fefce8" stroke="#ca8a04"/>
+  <text class="t" x="1285" y="628">Evaluación del rendimiento — k6</text>
+  <text class="s" x="1285" y="652">performance/k6/prueba-carga.js</text>
+  <text class="s" x="1285" y="672">rampa 0 → 40 usuarios en 5 min</text>
+  <text class="s" x="1285" y="692">umbrales: p95 &lt; 800 ms, errores &lt; 1 %</text>
+  <text class="s" x="1285" y="716">→ frontend y API · reporte HTML + JSON</text>
+
+  <!-- usuarios -->
+  <rect class="caja" x="835" y="800" width="240" height="80" fill="#e0f2fe" stroke="#0284c7"/>
+  <text class="t" x="850" y="830">Usuarios</text>
+  <text class="s" x="850" y="852">navegador → https://…/login</text>
+  <path class="linea" d="M955,800 L955,340"/>
+
+  <!-- flujos principales -->
+  <path class="linea" d="M180,228 L180,262"/>
+  <text class="l" x="188" y="250">push</text>
+  <path class="linea" d="M305,330 L392,260"/>
+  <text class="l" x="350" y="372">dispara CI</text>
+  <path class="linea" d="M305,350 L392,470"/>
+  <path class="linea" d="M180,415 L180,447"/>
+  <path class="linea" d="M305,520 C 600,700 700,640 808,560"/>
+  <text class="l" x="560" y="650">terraform apply → API de Railway</text>
+  <text class="l" x="560" y="668">crea proyecto, servicios, variables y dominios</text>
+  <path class="linea" d="M305,300 L345,300 L345,86 L955,86 L955,211"/>
+  <text class="l" x="965" y="94">build desde GitHub (Dockerfile) en cada push — despliegue continuo</text>
+  
+
+  <!-- retroalimentación -->
+  <path class="retro" d="M1620,500 L1682,500 L1682,950 L14,950 L14,189 L50,189"/>
+  <text class="lv" x="300" y="978">Retroalimentación: alertas y tablero de Grafana, resultados de k6, logs de Railway y</text>
+  <text class="lv" x="300" y="996">reportes de CI (JaCoCo, Semgrep, SonarQube, Trivy) → incidencias → corrección → nuevo push</text>
+
+  <!-- leyenda -->
+  <line x1="40" y1="680" x2="80" y2="680" class="linea"/>
+  <text class="l" x="90" y="684">flujo de código, datos o despliegue</text>
+  <line x1="40" y1="708" x2="80" y2="708" class="retro"/>
+  <text class="l" x="90" y="712">retroalimentación</text>
+  <rect x="40" y="728" width="30" height="16" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text class="l" x="90" y="741">red privada de Railway (no expuesta)</text>
+</svg>
