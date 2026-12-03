@@ -66,3 +66,12 @@ Formato: problema · evidencia · diagnóstico · corrección · nueva ejecució
   por el tablero de Grafana, que consulta a Prometheus por la red privada.
 - **Resultado:** el puerto de métricas 9091 responde 404 desde Internet. Pendiente: captura del tablero de Grafana en Railway
   (requiere iniciar sesión con la contraseña de `terraform output -raw grafana_admin_password`).
+
+## I-09 · El rol Member no puede eliminar servicios al apagar
+- **Evidencia:** `terraform apply -var encendido=false` (2 de diciembre de 2026) borró dominios y variables, pero los 5 servicios
+  fallaron con `serviceDelete Not Authorized`; además, quitar las variables disparó un redespliegue de cada servicio.
+- **Diagnóstico:** en el workspace de la empresa la cuenta tiene rol *Member*, que puede desplegar pero no eliminar servicios.
+- **Corrección:** los servicios ya no dependen del interruptor (solo variables y dominios); `infra/apagar.ps1` espera a que terminen
+  los redespliegues y retira el despliegue activo de cada servicio con `railway down` (commit `e903ff5`).
+- **Nueva ejecución:** `terraform plan` → 0 cambios; los 5 servicios quedaron en `REMOVED`/`SKIPPED`, sin cómputo.
+- **Resultado:** apagado y encendido funcionan con los permisos disponibles; el volumen de la BD se conserva.

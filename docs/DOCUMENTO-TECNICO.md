@@ -230,3 +230,4 @@ Resumen; el detalle (evidencia, diagnóstico, corrección, nueva ejecución, res
 | I-06 | Límite del plan Trial de Railway | resuelto: workspace Pro de la empresa, `terraform apply` con 16 recursos |
 | I-07 | Token de Railway visible en un error de Terraform (pegado sin comillas) | token rotado; `*.tfplan` ignorado |
 | I-08 | Verificar Prometheus sin exponerlo a Internet | verificado por logs de Railway y Grafana |
+| I-09 | El rol Member no puede eliminar servicios al apagar | corregido: `railway down` retira los despliegues |
