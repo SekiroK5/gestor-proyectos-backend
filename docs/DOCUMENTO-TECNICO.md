@@ -234,3 +234,4 @@ Resumen; el detalle (evidencia, diagnóstico, corrección, nueva ejecución, res
 | I-08 | Verificar Prometheus sin exponerlo a Internet | verificado por logs de Railway y Grafana |
 | I-09 | El rol Member no puede eliminar servicios al apagar | corregido: `railway down` retira los despliegues |
 | I-10 | SonarQube Cloud: 4 vulnerabilidades DOM XSS en `proyecto.js` | corregido: `textContent`, seguridad A |
+| I-11 | `terraform plan` detectó la base de datos en `sfo` en lugar de `us-east4` (deriva) | detectada; `terraform apply` después de la revisión |

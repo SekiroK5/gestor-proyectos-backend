@@ -87,3 +87,17 @@ Formato: problema · evidencia · diagnóstico · corrección · nueva ejecució
 - **Nueva ejecución:** 24 pruebas de Jest en verde; CI `47047648352` en verde; SonarQube Cloud: 0 vulnerabilidades.
 - **Resultado:** frontend con seguridad **A**, 0 bugs, 0 code smells, cobertura 97.1 %; backend con todo en **A**, 0 hallazgos
   y cobertura 98.4 % (`capturas/07` y `08`).
+
+## I-11 · Deriva de configuración: la base de datos quedó en otra región
+- **Evidencia:** `terraform plan` (3 de diciembre de 2026, después de `encender.ps1`) mostró
+  `~ railway_service.db … region = "sfo" -> "us-east4-eqdc4a"` y `Plan: 0 to add, 1 to change, 0 to destroy`.
+  `railway status` confirma `gestor-db` en `sfo`; los otros cuatro servicios siguen en `us-east4-eqdc4a`.
+- **Diagnóstico:** Terraform no cambió la región: el cambio ocurrió fuera de Terraform. La causa más probable es que, al
+  retirar el despliegue con `railway down` y volver a desplegar, Railway ubicó la base en `sfo`; no se pudo confirmar. Es **deriva de configuración**: la nube
+  ya no coincide con el código. Efecto: cada consulta del backend (Virginia) a la base (California) cruza el país; la
+  aplicación funciona, pero con más latencia.
+- **Corrección propuesta:** `terraform apply` regresa la región declarada, pero mover un servicio con volumen entre regiones
+  migra los datos y deja la base sin servicio unos minutos. Se hará **después de la revisión presencial**, con respaldo previo
+  de la base. Mientras tanto queda documentada y se usa como ejemplo de detección de deriva.
+- **Nueva ejecución:** pendiente (`terraform apply` y después `terraform plan` → `No changes`).
+- **Resultado:** detectada gracias a la IaC; corrección programada.
