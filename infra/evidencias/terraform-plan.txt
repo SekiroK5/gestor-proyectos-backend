@@ -1,0 +1,329 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # railway_project.gestor will be created
+  + resource "railway_project" "gestor" {
+      + default_environment = {
+          + id   = (known after apply)
+          + name = "production"
+        }
+      + description         = "Gestor de Proyectos: circuito DevOps con IaC (Terraform), despliegue cloud y monitoreo."
+      + has_pr_deploys      = false
+      + id                  = (known after apply)
+      + name                = "gestor-proyectos-iac"
+      + private             = true
+      + workspace_id        = "50e957a7-b620-4206-ba57-974ac1565997"
+    }
+
+  # railway_service.backend will be created
+  + resource "railway_service" "backend" {
+      + id                         = (known after apply)
+      + name                       = "gestor-backend"
+      + project_id                 = (known after apply)
+      + regions                    = [
+          + {
+              + num_replicas = 1
+              + region       = "us-east4-eqdc4a"
+            },
+        ]
+      + restart_policy_max_retries = 10
+      + restart_policy_type        = "ON_FAILURE"
+      + serverless                 = false
+      + source_repo                = "SekiroK5/gestor-proyectos-backend"
+      + source_repo_branch         = "main"
+      + watch_patterns             = [
+          + "src/main/**",
+          + "pom.xml",
+          + "Dockerfile",
+        ]
+    }
+
+  # railway_service.db will be created
+  + resource "railway_service" "db" {
+      + id                         = (known after apply)
+      + name                       = "gestor-db"
+      + project_id                 = (known after apply)
+      + regions                    = [
+          + {
+              + num_replicas = 1
+              + region       = "us-east4-eqdc4a"
+            },
+        ]
+      + restart_policy_max_retries = 10
+      + restart_policy_type        = "ON_FAILURE"
+      + root_directory             = "database"
+      + serverless                 = false
+      + source_repo                = "SekiroK5/gestor-proyectos-backend"
+      + source_repo_branch         = "main"
+      + volume                     = {
+          + id         = (known after apply)
+          + mount_path = "/var/lib/postgresql/data"
+          + name       = "gestor-db-datos"
+          + size       = (known after apply)
+        }
+      + watch_patterns             = [
+          + "database/schema.sql",
+          + "database/datos.sql",
+          + "database/Dockerfile",
+        ]
+    }
+
+  # railway_service.frontend will be created
+  + resource "railway_service" "frontend" {
+      + id                         = (known after apply)
+      + name                       = "gestor-frontend"
+      + project_id                 = (known after apply)
+      + regions                    = [
+          + {
+              + num_replicas = 1
+              + region       = "us-east4-eqdc4a"
+            },
+        ]
+      + restart_policy_max_retries = 10
+      + restart_policy_type        = "ON_FAILURE"
+      + serverless                 = false
+      + source_repo                = "SekiroK5/gestor-proyectos-frontend"
+      + source_repo_branch         = "main"
+      + watch_patterns             = [
+          + "src/main/**",
+          + "pom.xml",
+          + "Dockerfile",
+        ]
+    }
+
+  # railway_service.grafana will be created
+  + resource "railway_service" "grafana" {
+      + id                         = (known after apply)
+      + name                       = "gestor-grafana"
+      + project_id                 = (known after apply)
+      + regions                    = [
+          + {
+              + num_replicas = 1
+              + region       = "us-east4-eqdc4a"
+            },
+        ]
+      + restart_policy_max_retries = 10
+      + restart_policy_type        = "ON_FAILURE"
+      + root_directory             = "monitoring/grafana"
+      + serverless                 = false
+      + source_repo                = "SekiroK5/gestor-proyectos-backend"
+      + source_repo_branch         = "main"
+      + watch_patterns             = [
+          + "monitoring/grafana/**",
+        ]
+    }
+
+  # railway_service.prometheus will be created
+  + resource "railway_service" "prometheus" {
+      + id                         = (known after apply)
+      + name                       = "gestor-prometheus"
+      + project_id                 = (known after apply)
+      + regions                    = [
+          + {
+              + num_replicas = 1
+              + region       = "us-east4-eqdc4a"
+            },
+        ]
+      + restart_policy_max_retries = 10
+      + restart_policy_type        = "ON_FAILURE"
+      + root_directory             = "monitoring/prometheus"
+      + serverless                 = false
+      + source_repo                = "SekiroK5/gestor-proyectos-backend"
+      + source_repo_branch         = "main"
+      + watch_patterns             = [
+          + "monitoring/prometheus/**",
+        ]
+    }
+
+  # railway_service_domain.backend will be created
+  + resource "railway_service_domain" "backend" {
+      + domain         = (known after apply)
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + subdomain      = "gestor-proyectos-iac-api"
+      + suffix         = (known after apply)
+      + target_port    = 8081
+    }
+
+  # railway_service_domain.frontend will be created
+  + resource "railway_service_domain" "frontend" {
+      + domain         = (known after apply)
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + subdomain      = "gestor-proyectos-iac"
+      + suffix         = (known after apply)
+      + target_port    = 8080
+    }
+
+  # railway_service_domain.grafana will be created
+  + resource "railway_service_domain" "grafana" {
+      + domain         = (known after apply)
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + subdomain      = "gestor-proyectos-iac-grafana"
+      + suffix         = (known after apply)
+      + target_port    = 3000
+    }
+
+  # railway_variable_collection.backend will be created
+  + resource "railway_variable_collection" "backend" {
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + variables      = [
+          + {
+              + name  = "DB_URL"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "DB_USER"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "DB_PASSWORD"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "MANAGEMENT_PORT"
+              + value = (sensitive value)
+            },
+        ]
+    }
+
+  # railway_variable_collection.db will be created
+  + resource "railway_variable_collection" "db" {
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + variables      = [
+          + {
+              + name  = "POSTGRES_DB"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "POSTGRES_USER"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "POSTGRES_PASSWORD"
+              + value = (sensitive value)
+            },
+        ]
+    }
+
+  # railway_variable_collection.frontend will be created
+  + resource "railway_variable_collection" "frontend" {
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + variables      = [
+          + {
+              + name  = "API_URL"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "MANAGEMENT_PORT"
+              + value = (sensitive value)
+            },
+        ]
+    }
+
+  # railway_variable_collection.grafana will be created
+  + resource "railway_variable_collection" "grafana" {
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + variables      = [
+          + {
+              + name  = "PROMETHEUS_URL"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "GF_SECURITY_ADMIN_USER"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "GF_SECURITY_ADMIN_PASSWORD"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "GF_SERVER_ROOT_URL"
+              + value = (sensitive value)
+            },
+        ]
+    }
+
+  # railway_variable_collection.prometheus will be created
+  + resource "railway_variable_collection" "prometheus" {
+      + environment_id = (known after apply)
+      + id             = (known after apply)
+      + project_id     = (known after apply)
+      + service_id     = (known after apply)
+      + variables      = [
+          + {
+              + name  = "OBJETIVO_BACKEND"
+              + value = (sensitive value)
+            },
+          + {
+              + name  = "OBJETIVO_FRONTEND"
+              + value = (sensitive value)
+            },
+        ]
+    }
+
+  # random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 32
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.grafana will be created
+  + resource "random_password" "grafana" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+Plan: 16 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + backend_url            = (known after apply)
+  + frontend_url           = (known after apply)
+  + grafana_admin_password = (sensitive value)
+  + grafana_url            = (known after apply)
+  + proyecto_id            = (known after apply)
