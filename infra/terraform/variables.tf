@@ -39,3 +39,9 @@ variable "region" {
   type        = string
   default     = "us-east4-eqdc4a"
 }
+
+variable "encendido" {
+  description = "false elimina los 5 servicios para no consumir computo (conserva proyecto y contrasenas); true los recrea."
+  type        = bool
+  default     = true
+}
