@@ -1,0 +1,40 @@
+logger=ngalert.multiorg.alertmanager t=2026-12-03T01:37:06.149192027Z level=info msg="Starting MultiOrg Alertmanager"
+logger=ngalert.state.manager t=2026-12-03T01:37:06.14401106Z level=info msg="Warming state cache for startup"
+logger=http.server t=2026-12-03T01:37:06.172414583Z level=info msg="HTTP Server Listen" address=[::]:3000 protocol=http subUrl= socket=
+logger=sqlstore.transactions t=2026-12-03T01:37:06.24796276Z level=info msg="Database locked, sleeping then retrying" error="database is locked" retry=0 code="database is locked"
+logger=provisioning.datasources t=2026-12-03T01:37:06.358926438Z level=info msg="inserting datasource from configuration" name=Prometheus uid=prometheus
+logger=grafana.update.checker t=2026-12-03T01:37:06.401718427Z level=info msg="Update check succeeded" duration=254.761173ms
+logger=provisioning.alerting t=2026-12-03T01:37:06.401836518Z level=info msg="starting to provision alerting"
+logger=folder-service t=2026-12-03T01:37:06.402565819Z level=warn msg="User does not belong to a user or service account namespace, using 0 as user ID" id=access-policy:0
+logger=folder-service t=2026-12-03T01:37:06.403015809Z level=warn msg="User does not belong to a user or service account namespace, using 0 as user ID" id=access-policy:0
+logger=plugins.update.checker t=2026-12-03T01:37:06.405366092Z level=info msg="Update check succeeded" duration=257.424557ms
+logger=sqlstore.transactions t=2026-12-03T01:37:06.42941099Z level=info msg="Database locked, sleeping then retrying" error="database is locked" retry=0 code="database is locked"
+logger=plugin.angulardetectorsprovider.dynamic t=2026-12-03T01:37:06.443745277Z level=info msg="Patterns update finished" duration=171.392808ms
+logger=provisioning.alerting t=2026-12-03T01:37:06.519480484Z level=info msg="finished to provision alerting"
+logger=provisioning.dashboard t=2026-12-03T01:37:06.520443426Z level=info msg="starting to provision dashboards"
+logger=grafana-apiserver t=2026-12-03T01:37:06.551546871Z level=info msg="Adding GroupVersion iam.grafana.app v0alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.564733586Z level=info msg="Adding GroupVersion notifications.alerting.grafana.app v0alpha1 to ResourceManager"
+logger=provisioning.dashboard t=2026-12-03T01:37:06.565469577Z level=info msg="finished to provision dashboards"
+logger=grafana-apiserver t=2026-12-03T01:37:06.571595804Z level=info msg="Adding GroupVersion userstorage.grafana.app v0alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.57654709Z level=info msg="Adding GroupVersion playlist.grafana.app v0alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.580391184Z level=info msg="Adding GroupVersion dashboard.grafana.app v0alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.581847166Z level=info msg="Adding GroupVersion dashboard.grafana.app v1alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.583402327Z level=info msg="Adding GroupVersion dashboard.grafana.app v2alpha1 to ResourceManager"
+logger=grafana-apiserver t=2026-12-03T01:37:06.584450608Z level=info msg="Adding GroupVersion featuretoggle.grafana.app v0alpha1 to ResourceManager"
+logger=ngalert.state.manager t=2026-12-03T01:37:06.601773419Z level=info msg="State cache has been initialized" states=0 duration=457.761429ms
+logger=ngalert.scheduler t=2026-12-03T01:37:06.602096689Z level=info msg="Starting scheduler" tickInterval=10s maxAttempts=3
+logger=ticker t=2026-12-03T01:37:06.602197949Z level=info msg=starting first_tick=2026-12-03T01:37:10Z
+logger=app-registry t=2026-12-03T01:37:06.646573361Z level=info msg="app registry initialized"
+logger=plugin.installer t=2026-12-03T01:37:06.843847638Z level=info msg="Installing plugin" pluginId=grafana-lokiexplore-app version=
+logger=installer.fs t=2026-12-03T01:37:07.021224853Z level=info msg="Downloaded and extracted grafana-lokiexplore-app v1.0.39 zip successfully to /var/lib/grafana/plugins/grafana-lokiexplore-app"
+logger=plugins.registration t=2026-12-03T01:37:07.110192375Z level=info msg="Plugin registered" pluginId=grafana-lokiexplore-app
+logger=plugin.backgroundinstaller t=2026-12-03T01:37:07.110258255Z level=info msg="Plugin successfully installed" pluginId=grafana-lokiexplore-app version= duration=964.775263ms
+logger=plugin.backgroundinstaller t=2026-12-03T01:37:07.110287605Z level=info msg="Installing plugin" pluginId=grafana-pyroscope-app version=
+logger=plugin.installer t=2026-12-03T01:37:07.597955618Z level=info msg="Installing plugin" pluginId=grafana-pyroscope-app version=
+logger=installer.fs t=2026-12-03T01:37:07.673155755Z level=info msg="Downloaded and extracted grafana-pyroscope-app v1.17.0 zip successfully to /var/lib/grafana/plugins/grafana-pyroscope-app"
+logger=plugins.registration t=2026-12-03T01:37:07.690373006Z level=info msg="Plugin registered" pluginId=grafana-pyroscope-app
+logger=plugin.backgroundinstaller t=2026-12-03T01:37:07.690425606Z level=info msg="Plugin successfully installed" pluginId=grafana-pyroscope-app version= duration=580.130761ms
+logger=infra.usagestats t=2026-12-03T01:38:35.303188496Z level=info msg="Usage stats are ready to report"
+logger=context userId=0 orgId=0 uname= t=2026-12-03T01:39:59.202607962Z level=info msg="Request Completed" method=GET path=/api/search status=401 remote_addr=149.19.168.159 time_ms=51 duration=51.371519ms size=102 referer= handler=/api/search/ status_source=server errorReason=Unauthorized errorMessageID=auth.unauthorized error="cannot authenticate request"
+logger=ngalert.state.manager rule_uid=gestor-latencia-p95 org_id=1 t=2026-12-03T01:40:03.3695716Z level=info msg="Detected stale state entry" cacheID=22bcc681d31c585f state=Normal reason=NoData
+logger=context userId=0 orgId=0 uname= t=2026-12-03T01:40:46.594436335Z level=info msg="Request Completed" method=GET path=/api/search status=401 remote_addr=149.19.168.159 time_ms=17 duration=17.731741ms size=102 referer= handler=/api/search/ status_source=server errorReason=Unauthorized errorMessageID=auth.unauthorized error="cannot authenticate request"

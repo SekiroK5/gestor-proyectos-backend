@@ -27,7 +27,10 @@ Formato: problema · evidencia · diagnóstico · corrección · nueva ejecució
 - **Diagnóstico:** el login usa BCrypt costo 12 (costoso a propósito) y Spring tenía `open-in-view=true`, que retiene la
   conexión a la BD durante toda la petición, incluido el cálculo del hash; las consultas normales esperaban conexión libre.
 - **Corrección:** `spring.jpa.open-in-view=false` (backend `e131cde`); 58 pruebas en verde.
-- **Nueva ejecución:** ver I-05.
+- **Nueva ejecución:** `performance/resultados/3-railway` (misma prueba contra Railway): 15 300 peticiones, 51 req/s, 0 % errores,
+  p95 164.6 ms, p99 463 ms; inicio de sesión 0.14 s en promedio (antes 2.09 s).
+- **Resultado:** umbrales cumplidos con amplio margen y sin cola de latencia. La mejora combina `open-in-view=false` y más CPU
+  disponible en Railway; la medición local que separaría ambos efectos sigue pendiente (I-05).
 
 ## I-05 · Segunda prueba de carga invalidada: Docker sin memoria
 - **Evidencia:** `performance/resultados/2-descartada-docker-sin-memoria` — p95 60 s, 6 % errores; la API de Docker respondía `500`;
@@ -38,5 +41,28 @@ Formato: problema · evidencia · diagnóstico · corrección · nueva ejecució
 - **Nueva ejecución:** pendiente.
 
 ## I-06 · Límite de servicios del plan gratuito de Railway
-- **Evidencia:** el plan de prueba permite pocos servicios y el crédito es limitado ($5).
-- **Decisión:** borrar el proyecto creado a mano y crear el definitivo con Terraform (5 servicios) cuando se libere el espacio.
+- **Evidencia:** el plan Trial permite 2 proyectos y 5 servicios por proyecto, con $5 de crédito único; la cuenta ya tenía otro proyecto desplegado.
+- **Diagnóstico:** crear un workspace nuevo exige una suscripción Pro aparte ($20/mes); no hacía falta.
+- **Corrección:** se pidió acceso al workspace **Pro** existente de la empresa (rol *Member*, sin costo por asiento; límites de
+  100 proyectos y 100 servicios por proyecto). Terraform recibe el `workspace_id` en `empresa.auto.tfvars` (local, fuera de git).
+- **Nueva ejecución:** `terraform plan` → 16 recursos por crear, 0 cambios, 0 eliminaciones; `terraform apply` → 16 creados
+  (`infra/evidencias/terraform-plan.txt` y `terraform-apply.txt`).
+- **Resultado:** frontend, API, BD, Prometheus y Grafana operativos en Railway (`infra/evidencias/verificacion-cloud.txt`).
+
+## I-07 · Token de Railway expuesto en un mensaje de error de Terraform
+- **Evidencia:** `terraform validate` falló con `Variables not allowed ... secret.auto.tfvars line 3` y el mensaje mostraba el token completo.
+- **Diagnóstico:** el token se pegó sin comillas; HCL lo interpretó como una expresión y lo imprimió en el error.
+  El archivo nunca se subió a git (`*.auto.tfvars` en `.gitignore`), pero el valor quedó visible en la terminal.
+- **Corrección:** revocar el token en Railway (*Account Settings → Tokens*) y crear uno nuevo, guardado entre comillas. Además, `*.tfplan` se agregó a
+  `.gitignore`, porque un plan guardado contiene las contraseñas generadas.
+- **Nueva ejecución:** `terraform plan` y `apply` con el token nuevo; las evidencias guardadas muestran `(sensitive value)` y no
+  contienen tokens ni contraseñas (verificado con búsqueda de texto).
+- **Resultado:** credencial rotada; lección: validar el formato de archivos de secretos sin imprimir su contenido.
+
+## I-08 · Verificar Prometheus sin exponerlo a Internet
+- **Evidencia:** Prometheus no tiene dominio público (por diseño) y `railway ssh` exige registrar una llave SSH en la cuenta.
+- **Diagnóstico:** se necesitaba comprobar la recolección sin abrir puertos ni agregar credenciales.
+- **Corrección:** la verificación se hace por los **logs** de Railway (`railway logs`: configuración y 5 reglas cargadas) y
+  por el tablero de Grafana, que consulta a Prometheus por la red privada.
+- **Resultado:** el puerto de métricas 9091 responde 404 desde Internet. Pendiente: captura del tablero de Grafana en Railway
+  (requiere iniciar sesión con la contraseña de `terraform output -raw grafana_admin_password`).

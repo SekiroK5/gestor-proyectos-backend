@@ -1,0 +1,17 @@
+
+===== Resumen de la prueba de carga =====
+Peticiones totales : 15300
+Throughput         : 50.97 req/s
+Tasa de error HTTP : 0.00 %
+Latencia media     : 137.9 ms
+Latencia p95       : 164.6 ms
+Latencia p99       : 463.1 ms
+Latencia maxima    : 4171.2 ms
+Usuarios virtuales : max 40
+
+Umbrales:
+  OK    http_req_failed rate<0.01
+  OK    http_req_duration p(95)<800
+  OK    http_req_duration{flujo:api} p(95)<300
+  OK    errores_negocio rate<0.01
+  OK    http_req_duration{flujo:frontend} p(95)<800

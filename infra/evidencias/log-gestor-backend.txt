@@ -1,0 +1,40 @@
+2026-12-03T01:37:36.798Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T01:37:37.263Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2abedbbd
+2026-12-03T01:37:37.265Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T01:37:37.377Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T01:37:38.661Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T01:37:38.720Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T01:37:39.216Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T01:37:40.271Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-12-03T01:37:40.451Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9091 (http)
+2026-12-03T01:37:40.453Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T01:37:40.454Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.59]
+2026-12-03T01:37:40.459Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-03T01:37:40.459Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 167 ms
+2026-12-03T01:37:40.501Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-03T01:37:40.624Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9091 (http) with context path '/'
+2026-12-03T01:37:40.647Z  INFO 1 --- [Ejercicio5MyAPIGestor] [           main] c.m.c.g.Ejercicio5MyApiGestorApplication : Started Ejercicio5MyApiGestorApplication in 10.399 seconds (process running for 11.695)
+2026-12-03T01:37:49.618Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-8081-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T01:37:49.624Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T01:37:49.648Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-9091-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServletRegistration'
+2026-12-03T01:37:49.648Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-9091-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServletRegistration'
+2026-12-03T01:37:49.666Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-9091-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 14 ms
+2026-12-03T01:37:49.671Z  INFO 1 --- [Ejercicio5MyAPIGestor] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 38 ms
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?
+Hibernate: select p1_0.id_proyecto,p1_0.descripcion,p1_0.estado_proyecto,p1_0.fecha_finalizacion,p1_0.fecha_inicio,p1_0.fondo,p1_0.nombre from proyectos p1_0 where p1_0.id_proyecto=?

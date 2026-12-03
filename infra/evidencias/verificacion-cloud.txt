@@ -1,0 +1,9 @@
+Verificacion del despliegue en Railway - 2026-12-02 19:40    
+
+GET  https://gestor-proyectos-iac.up.railway.app/login -> 200 (0.770930s)
+POST https://gestor-proyectos-iac.up.railway.app/consultarProyectos (frontend -> API -> BD) -> 200
+GET  https://gestor-proyectos-iac-api.up.railway.app/buscarProyecto?id_proyecto=1 -> {"id_proyecto":1,"nombre":"My API Rest","descripcion":"API REST con al menos 5 tablas","fecha_inicio":"2026-09-01","fecha_finalizacion":"2026-11-30","estado_proyecto":"En proceso","fondo":"/Images/animacion1.gif"} [200]
+GET  https://gestor-proyectos-iac-api.up.railway.app/buscarProyecto?id_proyecto=999999 -> 404 (esperado 404)
+GET  https://gestor-proyectos-iac-api.up.railway.app/actuator/prometheus -> 404 (metricas solo en la red privada, puerto 9091)
+GET  https://gestor-proyectos-iac-grafana.up.railway.app/api/health -> {"database":"ok","version":"11.6.0","commit":"d2fdff9ee4d75c74bfd3a97c18a0b8e4d029f06e"}
+GET  https://gestor-proyectos-iac-grafana.up.railway.app/api/search sin sesion -> 401 (Grafana exige usuario y contrasena)

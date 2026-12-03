@@ -15,6 +15,21 @@ Cada push a `main` redespliega solo los servicios cuyos archivos cambiaron (`wat
 
 ![Recursos que crea Terraform](../docs/arquitectura/recursos-terraform.png)
 
+## Despliegue realizado (2 de diciembre de 2026)
+
+| Recurso | Resultado |
+|---|---|
+| Workspace | Pro de la empresa (acceso como *Member*); `workspace_id` en `terraform/empresa.auto.tfvars` (local, fuera de git) |
+| `terraform plan` | 16 por crear, 0 cambios, 0 eliminaciones — [`evidencias/terraform-plan.txt`](evidencias/terraform-plan.txt) |
+| `terraform apply` | 16 creados — [`evidencias/terraform-apply.txt`](evidencias/terraform-apply.txt) |
+| Frontend | https://gestor-proyectos-iac.up.railway.app |
+| API | https://gestor-proyectos-iac-api.up.railway.app |
+| Grafana | https://gestor-proyectos-iac-grafana.up.railway.app (usuario `admin`) |
+| Verificación | [`evidencias/verificacion-cloud.txt`](evidencias/verificacion-cloud.txt) y logs de arranque `evidencias/log-*.txt` |
+
+Las conexiones entre servicios usan variables de referencia de Railway (`${{gestor-db.RAILWAY_PRIVATE_DOMAIN}}`, …), así que
+el lienzo del proyecto dibuja las mismas conexiones que el diagrama.
+
 ## Requisitos
 
 - Terraform ≥ 1.6
