@@ -25,5 +25,5 @@ output "proyecto_id" {
 
 output "estado" {
   description = "Si los servicios existen (y consumen) o estan apagados."
-  value       = var.encendido ? "encendido: 5 servicios en Railway" : "apagado: proyecto vacio, sin costo de computo"
+  value       = var.encendido ? "encendido: 5 servicios en Railway" : "apagado: servicios sin despliegue ni dominio, sin costo de computo"
 }

@@ -37,13 +37,17 @@ consulta los servicios cada 15 s, Grafana consulta a Prometheus cada minuto y el
 siempre hay tráfico interno y ningún servicio llega a dormir. Por eso el ahorro se hace con Terraform:
 
 ```powershell
-.\infra\apagar.ps1     # terraform apply -var encendido=false: elimina los 5 servicios, conserva proyecto y contraseñas
-.\infra\encender.ps1   # terraform apply: los recrea desde GitHub en ~3 minutos, con las mismas URLs
+.\infra\apagar.ps1     # terraform apply -var encendido=false + railway down en cada servicio
+.\infra\encender.ps1   # terraform apply: devuelve variables y dominios; Railway reconstruye en ~3 minutos, mismas URLs
 ```
 
-Apagado no hay cómputo que pagar. Al encender, la BD vuelve a cargarse con `schema.sql` y `datos.sql` (los registros hechos
-durante una demostración no se conservan). Encender y apagar la infraestructura con un comando es, además, una demostración
-directa de la reproducibilidad de la IaC.
+- **Apagar:** Terraform quita las variables y los dominios, y `railway down` retira el despliegue activo de cada servicio.
+  Sin despliegue no hay CPU ni memoria que pagar. Los 5 servicios siguen en el lienzo, vacíos, porque el rol *Member* del
+  workspace de la empresa no puede eliminarlos (`serviceDelete Not Authorized`, visto el 2 de diciembre de 2026).
+- **Encender:** al volver las variables, Railway construye de nuevo cada servicio desde GitHub. El volumen de la BD se
+  conserva, así que los datos siguen ahí.
+
+Encender y apagar la infraestructura con un comando es, además, una demostración directa de la reproducibilidad de la IaC.
 
 ## Requisitos
 

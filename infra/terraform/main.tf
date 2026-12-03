@@ -2,8 +2,9 @@
 # Crea el proyecto completo: base de datos, backend, frontend y monitoreo (Prometheus + Grafana),
 # con sus variables de entorno, volumen, contrasenas aleatorias y dominios publicos.
 # Cada servicio se construye desde su Dockerfile en GitHub y se redespliega en cada push a la rama "main".
-# Interruptor de costo: terraform apply -var encendido=false elimina los 5 servicios (no consumen computo) y conserva
-# el proyecto y las contrasenas; terraform apply los recrea en unos minutos con los mismos dominios.
+# Interruptor de costo: terraform apply -var encendido=false quita variables y dominios, y infra/apagar.ps1 retira el
+# despliegue activo de cada servicio (railway down): sin despliegue no hay computo. Los servicios se conservan porque
+# el rol Member del workspace no puede eliminarlos. terraform apply devuelve variables y dominios y Railway redespliega.
 
 locals {
   entorno = railway_project.gestor.default_environment.id
@@ -37,8 +38,6 @@ resource "railway_project" "gestor" {
 
 # ---------------------------------------------------------------- base de datos
 resource "railway_service" "db" {
-  count = var.encendido ? 1 : 0
-
   name               = local.db
   project_id         = railway_project.gestor.id
   source_repo        = var.repo_backend
@@ -57,7 +56,7 @@ resource "railway_variable_collection" "db" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.db[0].id
+  service_id     = railway_service.db.id
   variables = [
     { name = "POSTGRES_DB", value = "dbgestor" },
     { name = "POSTGRES_USER", value = "gestor" },
@@ -67,8 +66,6 @@ resource "railway_variable_collection" "db" {
 
 # ---------------------------------------------------------------- backend (API REST)
 resource "railway_service" "backend" {
-  count = var.encendido ? 1 : 0
-
   name               = local.backend
   project_id         = railway_project.gestor.id
   source_repo        = var.repo_backend
@@ -81,7 +78,7 @@ resource "railway_variable_collection" "backend" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.backend[0].id
+  service_id     = railway_service.backend.id
   variables = [
     # Variables de referencia de Railway: se resuelven al desplegar y el lienzo dibuja la conexion backend -> BD.
     { name = "DB_URL", value = "jdbc:postgresql://$${{${local.db}.RAILWAY_PRIVATE_DOMAIN}}:5432/$${{${local.db}.POSTGRES_DB}}" },
@@ -95,15 +92,13 @@ resource "railway_service_domain" "backend" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.backend[0].id
+  service_id     = railway_service.backend.id
   subdomain      = "${var.nombre_proyecto}-api"
   target_port    = 8081
 }
 
 # ---------------------------------------------------------------- frontend (interfaz web)
 resource "railway_service" "frontend" {
-  count = var.encendido ? 1 : 0
-
   name               = local.frontend
   project_id         = railway_project.gestor.id
   source_repo        = var.repo_frontend
@@ -116,7 +111,7 @@ resource "railway_variable_collection" "frontend" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.frontend[0].id
+  service_id     = railway_service.frontend.id
   variables = [
     { name = "API_URL", value = "http://$${{${local.backend}.RAILWAY_PRIVATE_DOMAIN}}:8081" },
     { name = "MANAGEMENT_PORT", value = "9091" },
@@ -127,15 +122,13 @@ resource "railway_service_domain" "frontend" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.frontend[0].id
+  service_id     = railway_service.frontend.id
   subdomain      = var.nombre_proyecto
   target_port    = 8080
 }
 
 # ---------------------------------------------------------------- monitoreo: Prometheus (solo red privada)
 resource "railway_service" "prometheus" {
-  count = var.encendido ? 1 : 0
-
   name               = local.prometheus
   project_id         = railway_project.gestor.id
   source_repo        = var.repo_backend
@@ -151,7 +144,7 @@ resource "railway_variable_collection" "prometheus" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.prometheus[0].id
+  service_id     = railway_service.prometheus.id
   variables = [
     { name = "OBJETIVO_BACKEND", value = "$${{${local.backend}.RAILWAY_PRIVATE_DOMAIN}}:9091" },
     { name = "OBJETIVO_FRONTEND", value = "$${{${local.frontend}.RAILWAY_PRIVATE_DOMAIN}}:9091" },
@@ -160,8 +153,6 @@ resource "railway_variable_collection" "prometheus" {
 
 # ---------------------------------------------------------------- monitoreo: Grafana (tablero y alertas)
 resource "railway_service" "grafana" {
-  count = var.encendido ? 1 : 0
-
   name               = local.grafana
   project_id         = railway_project.gestor.id
   source_repo        = var.repo_backend
@@ -175,7 +166,7 @@ resource "railway_service_domain" "grafana" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.grafana[0].id
+  service_id     = railway_service.grafana.id
   subdomain      = "${var.nombre_proyecto}-grafana"
   target_port    = 3000
 }
@@ -184,7 +175,7 @@ resource "railway_variable_collection" "grafana" {
   count = var.encendido ? 1 : 0
 
   environment_id = local.entorno
-  service_id     = railway_service.grafana[0].id
+  service_id     = railway_service.grafana.id
   variables = [
     { name = "PROMETHEUS_URL", value = "http://$${{${local.prometheus}.RAILWAY_PRIVATE_DOMAIN}}:9090" },
     { name = "GF_SECURITY_ADMIN_USER", value = "admin" },
@@ -195,28 +186,28 @@ resource "railway_variable_collection" "grafana" {
 
 # ---------------------------------------------------------------- recursos creados antes del interruptor (sin recrearlos)
 moved {
-  from = railway_service.db
-  to   = railway_service.db[0]
+  from = railway_service.db[0]
+  to   = railway_service.db
 }
 
 moved {
-  from = railway_service.backend
-  to   = railway_service.backend[0]
+  from = railway_service.backend[0]
+  to   = railway_service.backend
 }
 
 moved {
-  from = railway_service.frontend
-  to   = railway_service.frontend[0]
+  from = railway_service.frontend[0]
+  to   = railway_service.frontend
 }
 
 moved {
-  from = railway_service.prometheus
-  to   = railway_service.prometheus[0]
+  from = railway_service.prometheus[0]
+  to   = railway_service.prometheus
 }
 
 moved {
-  from = railway_service.grafana
-  to   = railway_service.grafana[0]
+  from = railway_service.grafana[0]
+  to   = railway_service.grafana
 }
 
 moved {
