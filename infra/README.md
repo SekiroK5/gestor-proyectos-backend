@@ -30,6 +30,21 @@ Cada push a `main` redespliega solo los servicios cuyos archivos cambiaron (`wat
 Las conexiones entre servicios usan variables de referencia de Railway (`${{gestor-db.RAILWAY_PRIVATE_DOMAIN}}`, …), así que
 el lienzo del proyecto dibuja las mismas conexiones que el diagrama.
 
+## Encender y apagar para ahorrar consumo
+
+Railway cobra por segundo de CPU y memoria. El modo *Serverless* de Railway (dormir sin tráfico) **no sirve aquí**: Prometheus
+consulta los servicios cada 15 s, Grafana consulta a Prometheus cada minuto y el backend mantiene conexiones a la BD, así que
+siempre hay tráfico interno y ningún servicio llega a dormir. Por eso el ahorro se hace con Terraform:
+
+```powershell
+.\infra\apagar.ps1     # terraform apply -var encendido=false: elimina los 5 servicios, conserva proyecto y contraseñas
+.\infra\encender.ps1   # terraform apply: los recrea desde GitHub en ~3 minutos, con las mismas URLs
+```
+
+Apagado no hay cómputo que pagar. Al encender, la BD vuelve a cargarse con `schema.sql` y `datos.sql` (los registros hechos
+durante una demostración no se conservan). Encender y apagar la infraestructura con un comando es, además, una demostración
+directa de la reproducibilidad de la IaC.
+
 ## Requisitos
 
 - Terraform ≥ 1.6
