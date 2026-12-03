@@ -166,6 +166,8 @@ Los diagramas se editan en draw.io (`docs/arquitectura/arquitectura-devops.drawi
 | Frontend | Compilar y probar | `mvn -B verify` + `npm ci` + `jest --coverage` |
 | Frontend | SAST con Semgrep | igual que el backend, excluyendo `target` y `node_modules` |
 
+**SonarQube Cloud** (organización `sekirok5`, activado el 3 de diciembre de 2026): ambos proyectos con Quality Gate *Passed* y calificación A en seguridad, confiabilidad y mantenibilidad; cobertura 98.4 % (backend) y 97.1 % (frontend, Java + JavaScript). El primer análisis encontró 4 vulnerabilidades DOM XSS en el frontend (I-10).
+
 Permisos del token de GitHub limitados a `contents: read` y cada acción fijada a su commit SHA (incidencia I-03).
 
 ## 8. Infraestructura como Código (Terraform + Railway)
@@ -231,3 +233,4 @@ Resumen; el detalle (evidencia, diagnóstico, corrección, nueva ejecución, res
 | I-07 | Token de Railway visible en un error de Terraform (pegado sin comillas) | token rotado; `*.tfplan` ignorado |
 | I-08 | Verificar Prometheus sin exponerlo a Internet | verificado por logs de Railway y Grafana |
 | I-09 | El rol Member no puede eliminar servicios al apagar | corregido: `railway down` retira los despliegues |
+| I-10 | SonarQube Cloud: 4 vulnerabilidades DOM XSS en `proyecto.js` | corregido: `textContent`, seguridad A |

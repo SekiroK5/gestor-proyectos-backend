@@ -75,3 +75,15 @@ Formato: problema · evidencia · diagnóstico · corrección · nueva ejecució
   los redespliegues y retira el despliegue activo de cada servicio con `railway down` (commit `e903ff5`).
 - **Nueva ejecución:** `terraform plan` → 0 cambios; los 5 servicios quedaron en `REMOVED`/`SKIPPED`, sin cómputo.
 - **Resultado:** apagado y encendido funcionan con los permisos disponibles; el volumen de la BD se conserva.
+
+## I-10 · SonarQube Cloud: 4 vulnerabilidades DOM XSS en el frontend
+- **Evidencia:** primer análisis en SonarQube Cloud (3 de diciembre de 2026, ejecución `47047236267`): Quality Gate *Passed*
+  (solo evalúa código nuevo), pero el código completo tenía **4 vulnerabilidades BLOCKER** `jssecurity:S5696` en
+  `static/js/proyecto.js` (líneas 12, 13, 470 y 473) y calificación de seguridad **E**.
+- **Diagnóstico:** el nombre y el correo del usuario (leídos de `localStorage`) y el nombre y la descripción del proyecto
+  (respuesta de la API) se insertaban con `innerHTML`. Una descripción como `<img src=x onerror=...>` ejecutaría código en el
+  navegador de quien abra el proyecto (XSS almacenado). Hallazgo real.
+- **Corrección:** `textContent` en lugar de `innerHTML` en esos cinco campos, que solo muestran texto (frontend `97686e2`).
+- **Nueva ejecución:** 24 pruebas de Jest en verde; CI `47047648352` en verde; SonarQube Cloud: 0 vulnerabilidades.
+- **Resultado:** frontend con seguridad **A**, 0 bugs, 0 code smells, cobertura 97.1 %; backend con todo en **A**, 0 hallazgos
+  y cobertura 98.4 % (`capturas/07` y `08`).
